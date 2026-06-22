@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickPay - Ultimate Super App</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #eef2f6; }
+
+        @keyframes logoBreathe {
+            0%, 100% { 
+                transform: scale(1); 
+                filter: drop-shadow(0 4px 6px rgba(37, 99, 235, 0.15)); 
+            }
+            50% { 
+                transform: scale(1.04); 
+                filter: drop-shadow(0 12px 20px rgba(37, 99, 235, 0.4)); 
+            }
+        }
+
+        @keyframes textShine {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        .animate-logo-breathe {
+            animation: logoBreathe 4s ease-in-out infinite;
+        }
+
+        .premium-text-shine {
+            background: linear-gradient(90deg, #0f172a 25%, #2563eb 50%, #0f172a 75%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 3s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-8 h-20 flex items-center justify-between">
+            
+            <div class="flex items-center space-x-3 animate-logo-breathe cursor-pointer">
+                <div class="bg-blue-600 text-white p-2 rounded-xl flex items-center justify-center shadow-md shadow-blue-600/20">
+                    <i class="fa-solid fa-bolt text-md animate-pulse"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-xl font-extrabold tracking-tight leading-none premium-text-shine">QuickPay</span>
+                    <span class="text-[9px] text-slate-400 font-bold uppercase tracking-wider mt-1">Smart UPI Network</span>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="bg-slate-50 border border-slate-100 px-4 py-1.5 rounded-full flex items-center space-x-2">
+                    <i class="fa-solid fa-wallet text-blue-600 text-xs"></i>
+                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Wallet:</span>
+                    <span id="navWalletValue" class="text-xs font-extrabold text-slate-800">₹12,450.00</span>
+                </div>
+
+                <div class="bg-emerald-50 border border-emerald-100 px-4 py-1.5 rounded-full flex items-center space-x-1.5">
+                    <span class="relative flex h-1.5 w-1.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
+                    </span>
+                    <span class="text-xs font-bold text-emerald-800"><i class="fa-solid fa-shield-halved mr-1"></i>ShieldUPI AI Active</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-6xl w-full mx-auto px-8 py-8 flex-grow grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+        
+        <div class="md:col-span-4 space-y-6">
+            
+            <div class="bg-[#1a1f36] text-white rounded-3xl p-6 shadow-xl space-y-4 relative overflow-hidden">
+                <div class="absolute -right-6 -top-6 w-24 h-24 bg-blue-500/10 rounded-full blur-xl"></div>
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Monthly Budget Tracking</span>
+                        <button onclick="toggleWalletPrivacy()" class="text-slate-400 hover:text-white transition-colors cursor-pointer text-xs focus:outline-none">
+                            <i id="privacyEyeIcon" class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <span class="text-[9px] bg-emerald-500/20 text-emerald-400 font-bold px-2 py-0.5 rounded-md">On Track</span>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-2 pt-2">
+                    <div>
+                        <span class="text-[10px] text-slate-400 font-medium block"><i class="fa-solid fa-arrow-up-from-bracket text-rose-400 mr-1"></i>Total Spent</span>
+                        <span id="totalSpentValue" class="text-lg font-extrabold tracking-tight">₹4,230.00</span>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-slate-400 font-medium block"><i class="fa-solid fa-piggy-bank text-emerald-400 mr-1"></i>Smart Savings</span>
+                        <span id="smartSavingsValue" class="text-lg font-extrabold tracking-tight text-emerald-400">₹1,840.00</span>
+                    </div>
+                </div>
+
+                <div class="space-y-1 pt-2 border-t border-slate-700/50">
+                    <div class="flex justify-between text-[10px] text-slate-400 font-medium">
+                        <span>Safe Spending Limit</span>
+                        <span>70% Remaining</span>
+                    </div>
+                    <div class="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
+                        <div class="bg-blue-500 h-full w-[70%] rounded-full"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-2xl p-3 shadow-xs space-y-1" id="navGroup">
+                <button onclick="switchTab('send-money-tab')" id="btn-send-money-tab" class="nav-btn w-full bg-blue-600 text-white font-bold p-3 rounded-xl flex items-center space-x-3 text-xs transition-all text-left shadow-md shadow-blue-600/10">
+                    <i class="fa-solid fa-paper-plane text-xs w-4"></i>
+                    <span>Send Money</span>
+                </button>
+                <button onclick="switchTab('pay-bills-tab')" id="btn-pay-bills-tab" class="nav-btn w-full text-slate-600 hover:bg-slate-50 font-semibold p-3 rounded-xl flex items-center space-x-3 text-xs transition-all text-left">
+                    <i class="fa-solid fa-file-invoice-dollar text-slate-400 text-xs w-4"></i>
+                    <span>Pay Bills</span>
+                </button>
+                <button onclick="switchTab('rewards-club-tab')" id="btn-rewards-club-tab" class="nav-btn w-full text-slate-600 hover:bg-slate-50 font-semibold p-3 rounded-xl flex items-center space-x-3 text-xs transition-all text-left">
+                    <i class="fa-solid fa-trophy text-slate-400 text-xs w-4"></i>
+                    <span>Rewards Club</span>
+                </button>
+                
+                <button onclick="switchTab('transaction-history-tab')" id="btn-transaction-history-tab" class="nav-btn w-full text-slate-600 hover:bg-slate-50 font-semibold p-3 rounded-xl flex items-center space-x-3 text-xs transition-all text-left">
+                    <i class="fa-solid fa-receipt text-slate-400 text-xs w-4"></i>
+                    <span>Transaction History</span>
+                </button>
+
+                <button onclick="toggleSimulationConsole()" class="w-full text-slate-600 hover:bg-slate-50 font-semibold p-3 rounded-xl flex items-center justify-between text-xs transition-all text-left">
+                    <span class="flex items-center space-x-3">
+                        <i class="fa-solid fa-sliders text-slate-400 text-xs w-4"></i>
+                        <span>Simulation Console</span>
+                    </span>
+                    <i id="chevronIcon" class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+                </button>
+
+                <div id="simulationConsole" class="hidden p-3 bg-slate-50 rounded-xl border border-slate-100 space-y-3 mt-1 animate-fade-in">
+                    <div class="space-y-1">
+                        <label class="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Device Profile Data</label>
+                        <select id="simulatedDevice" class="w-full text-xs p-2 bg-white border border-slate-200 rounded-lg font-medium focus:outline-none">
+                            <option value="Android">Android Device (Matches Profile Baseline)</option>
+                            <option value="Windows PC">Windows Desktop (Triggers Anomaly Weight)</option>
+                            <option value="iPhone iOS">iPhone iOS (Unknown Hardware Variable)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="space-y-1">
+                        <label class="text-[9px] font-bold text-slate-500 uppercase tracking-wider">Geographic Location</label>
+                        <select id="simulatedLocation" class="w-full text-xs p-2 bg-white border border-slate-200 rounded-lg font-medium focus:outline-none">
+                            <option value="Maharashtra">Maharashtra (User Home Coordinates)</option>
+                            <option value="New Delhi">New Delhi (Triggers Location Jump Penalty)</option>
+                            <option value="Unknown Proxy">Unknown Proxy Node (Critical Threat Score)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="pt-3 mt-3 border-t border-slate-200">
+                    <a href="/admin-login" class="w-full bg-slate-950 text-white font-medium text-xs py-2 px-3 rounded-xl flex items-center justify-center gap-2 hover:bg-slate-800 transition-all shadow-sm">
+                        <i class="fa-solid fa-user-shield text-sky-400 text-[11px]"></i>
+                        <span>Open Admin Dashboard</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:col-span-8 space-y-4">
+            
+            <div id="send-money-tab" class="tab-content bg-white rounded-3xl p-8 border border-slate-100 shadow-sm space-y-6">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Send Money via UPI</h2>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Instant, AI-defended wallet routing to any standard VPA endpoint.</p>
+                </div>
+
+                <form id="paymentForm" class="space-y-5" onsubmit="postToShieldUPI(event)">
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-slate-500 tracking-wide uppercase">Sender UPI ID</label>
+                        <input type="text" id="sender_upi" required placeholder="sender@vpa" 
+                               class="w-full p-3 bg-slate-50/60 border border-slate-200 rounded-xl text-xs font-semibold">
+                        <p id="sender_display" class="text-[10px] text-blue-600 font-bold italic">Detected Name: </p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-slate-500 tracking-wide uppercase">Receiver UPI ID / VPA</label>
+                        <input type="text" id="upiId" required placeholder="receiver@vpa" 
+                               class="w-full p-3 bg-slate-50/60 border border-slate-200 rounded-xl text-xs font-semibold">
+                        <p id="receiver_display" class="text-[10px] text-blue-600 font-bold italic">Detected Name: </p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-bold text-slate-500 tracking-wide uppercase">Amount to Transfer</label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400 font-bold text-sm">₹</div>
+                            <input type="number" id="amount" required min="1" placeholder="0.00" 
+                                class="w-full pl-9 pr-4 py-3 bg-slate-50/60 border border-slate-200 rounded-xl focus:outline-none focus:border-blue-600 focus:bg-white font-extrabold text-slate-900 text-base">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="payBtn" class="w-full bg-blue-600 text-white font-bold py-3.5 rounded-xl">Proceed to secure pay</button>
+                </form>
+
+                <div id="analysisLoader" class="hidden space-y-2 p-4 bg-blue-50 border border-blue-100 text-blue-700 rounded-xl animate-pulse text-[11px] font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-circle-notch animate-spin mr-2"></i> Querying live ShieldUPI ML microservice API...
+                </div>
+            </div>
+
+            <div id="pay-bills-tab" class="tab-content hidden bg-white rounded-3xl p-8 border border-slate-100 shadow-sm space-y-6">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Pay Utility Bills</h2>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Secure, automated ecosystem processing with scam interception layers.</p>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                    <div onclick="selectBillType('Electricity')" class="border border-slate-100 hover:border-blue-500 bg-slate-50/50 p-4 rounded-2xl text-center cursor-pointer transition-all hover:shadow-xs group">
+                        <i class="fa-solid fa-lightbulb text-xl text-amber-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                        <span class="block text-xs font-bold text-slate-700">Electricity</span>
+                    </div>
+                    <div onclick="selectBillType('Water Service')" class="border border-slate-100 hover:border-blue-500 bg-slate-50/50 p-4 rounded-2xl text-center cursor-pointer transition-all hover:shadow-xs group">
+                        <i class="fa-solid fa-droplet text-xl text-blue-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                        <span class="block text-xs font-bold text-slate-700">Water</span>
+                    </div>
+                    <div onclick="selectBillType('Broadband Wifi')" class="border border-slate-100 hover:border-blue-500 bg-slate-50/50 p-4 rounded-2xl text-center cursor-pointer transition-all hover:shadow-xs group">
+                        <i class="fa-solid fa-wifi text-xl text-indigo-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                        <span class="block text-xs font-bold text-slate-700">Broadband</span>
+                    </div>
+                    <div onclick="selectBillType('LPG Cooking Gas')" class="border border-slate-100 hover:border-blue-500 bg-slate-50/50 p-4 rounded-2xl text-center cursor-pointer transition-all hover:shadow-xs group">
+                        <i class="fa-solid fa-fire text-xl text-orange-500 mb-2 group-hover:scale-110 transition-transform"></i>
+                        <span class="block text-xs font-bold text-slate-700">Piped Gas</span>
+                    </div>
+                </div>
+                <div id="billFormContainer" class="hidden p-5 border border-slate-100 bg-slate-50/40 rounded-2xl space-y-4">
+                    <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider"><span id="selectedBillName"></span> Account Setup</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="space-y-1">
+                            <label class="text-[11px] font-bold text-slate-500">Consumer / Account ID</label>
+                            <input type="text" placeholder="Ex: 100984321" class="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="text-[11px] font-bold text-slate-500">Billing Amount (₹)</label>
+                            <input type="number" id="billAmount" value="840.00" class="w-full text-xs p-2.5 bg-white border border-slate-200 rounded-xl focus:outline-none font-bold">
+                        </div>
+                    </div>
+                    <button onclick="processBillPayment()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-xs transition-all shadow-md shadow-blue-600/10 cursor-pointer">Clear Invoice Balance</button>
+                </div>
+            </div>
+            
+            <div id="rewards-club-tab" class="tab-content hidden bg-white rounded-3xl p-8 border border-slate-100 shadow-sm space-y-6">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Rewards Club Hub</h2>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Claim exclusive cashback rewards and status vouchers.</p>
+                </div>
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-6 text-white flex justify-between items-center relative overflow-hidden">
+                    <div class="space-y-1 z-10">
+                        <span class="text-[10px] font-bold text-blue-200 uppercase tracking-wider">Available Club Balance</span>
+                        <h3 class="text-2xl font-black tracking-tight">420 <span class="text-sm font-semibold text-blue-200">Points</span></h3>
+                    </div>
+                    <i class="fa-solid fa-crown text-6xl text-white/10 absolute -right-4 -bottom-2"></i>
+                </div>
+                <div class="space-y-3">
+                    <h4 class="text-xs font-bold text-slate-500 uppercase tracking-wider">Active Deals & Milestones</h4>
+                    <div class="border border-slate-100 p-4 rounded-2xl flex items-center justify-between bg-slate-50/40">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-amber-100 text-amber-700 p-3 rounded-xl"><i class="fa-solid fa-gift"></i></div>
+                            <div>
+                                <h5 class="text-xs font-bold text-slate-800">₹150 Cash Voucher</h5>
+                                <p class="text-[11px] text-slate-400 font-medium">Cost: 150 points • Instantly credited to Wallet</p>
+                            </div>
+                        </div>
+                        <button onclick="redeemReward(150, 150); addMockTransaction('Rewards Club Cash Voucher', 150, 'CREDIT')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-xs cursor-pointer">Claim</button>
+                    </div>
+                    <div class="border border-slate-100 p-4 rounded-2xl flex items-center justify-between bg-slate-50/40">
+                        <div class="flex items-center space-x-3">
+                            <div class="bg-indigo-100 text-indigo-700 p-3 rounded-xl"><i class="fa-solid fa-ticket"></i></div>
+                            <div>
+                                <h5 class="text-xs font-bold text-slate-800">₹300 Bill Payment Waiver</h5>
+                                <p class="text-[11px] text-slate-400 font-medium">Cost: 300 points • Applies to electricity bills</p>
+                            </div>
+                        </div>
+                        <button onclick="redeemReward(300, 300); addMockTransaction('Rewards Club Bill Waiver', 300, 'CREDIT')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs transition-all shadow-xs cursor-pointer">Claim</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="transaction-history-tab" class="tab-content hidden bg-white rounded-3xl p-8 border border-slate-100 shadow-sm space-y-6">
+                <div>
+                    <h2 class="text-xl font-extrabold text-slate-900 tracking-tight">Statement Analytics Dashboard</h2>
+                    <p class="text-xs text-slate-400 font-medium mt-0.5">Track secure incoming and outgoing automated passbook statements.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div class="bg-emerald-50 border border-emerald-100/60 p-4 rounded-2xl flex items-center space-x-3">
+                        <div class="p-2.5 bg-emerald-500 text-white rounded-xl text-xs"><i class="fa-solid fa-arrow-down-left"></i></div>
+                        <div>
+                            <span class="text-[9px] uppercase font-bold text-emerald-700 tracking-wider block">Total Credited</span>
+                            <span id="dashTotalCredit" class="text-base font-extrabold text-slate-800">₹0.00</span>
+                        </div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-100/60 p-4 rounded-2xl flex items-center space-x-3">
+                        <div class="p-2.5 bg-rose-500 text-white rounded-xl text-xs"><i class="fa-solid fa-arrow-up-right"></i></div>
+                        <div>
+                            <span class="text-[9px] uppercase font-bold text-rose-700 tracking-wider block">Total Debited</span>
+                            <span id="dashTotalDebit" class="text-base font-extrabold text-slate-800">₹0.00</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="border border-slate-100 rounded-2xl overflow-hidden bg-white">
+                    <div class="bg-slate-50/80 px-4 py-2.5 border-b border-slate-100 flex justify-between items-center">
+                        <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Monthly Passbook Statement</span>
+                        <span class="text-[10px] text-slate-500 font-bold bg-slate-200/60 px-2 py-0.5 rounded-md">June 2026</span>
+                    </div>
+                    <div id="transactionLedgerRows" class="divide-y divide-slate-100 max-h-80 overflow-y-auto"></div>
+                </div>
+            </div>
+            
+            <div id="riskMeterPanel" class="hidden bg-white border border-slate-100 rounded-3xl p-6 space-y-4 shadow-xl animate-fade-in">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                    <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700">
+                        <i class="fa-solid fa-brain text-blue-600 mr-1"></i> Explainable AI Assessment Matrix
+                    </span>
+                    <span id="riskBadge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-md uppercase tracking-wide"></span>
+                </div>
+                <div class="space-y-1.5">
+                    <div class="flex justify-between text-xs font-bold text-slate-600">
+                        <span>Computed Probability Weight Score</span>
+                        <span id="riskScoreLabel" class="font-extrabold">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div id="riskProgressBar" class="h-full rounded-full transition-all duration-700" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div id="explainableXAIBox" class="space-y-1.5 text-xs font-medium"></div>
+                <div id="warningBox" class="p-3.5 rounded-xl text-xs font-semibold leading-relaxed"></div>
+                <div id="actionBlock" class="flex space-x-3 pt-1"></div>
+            </div>
+        </div>
+    </main>
+    <footer class="text-center py-6 text-[11px] text-slate-400 bg-white border-t border-slate-100/60 mt-12">
+        <p><i class="fa-solid fa-lock text-slate-300 mr-1"></i> End-to-end encrypted under PCI-DSS standards. Connected with ShieldUPI Network Hub.</p>
+    </footer>
+
+    <script type="module">
+    // 1. Sabse pehle Imports
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-analytics.js";
+
+    // 2. Firebase Configuration
+    const firebaseConfig = {
+        apiKey: "AIzaSyBlW9sLR1OS5-1ra_lwq0TUC5OvrqOaIro",
+        authDomain: "quickpay-superapp.firebaseapp.com",
+        projectId: "quickpay-superapp",
+        storageBucket: "quickpay-superapp.firebasestorage.app",
+        messagingSenderId: "694495405097",
+        appId: "1:694495405097:web:eaf8257ec26c55b0502838",
+        measurementId: "G-T88XFHKRGT"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const analytics = getAnalytics(app);
+
+    // 3. State Variables
+    let isWalletHidden = false;
+    let realNavWallet = 12450.00;
+    let realSpent = 4230.00;
+    let realSavings = 1840.00;
+
+    let internalTransactions = [
+        { id: "TXN-902", title: "Amazon Web Services India", amount: 1250.00, type: "DEBIT", timestamp: "03 Jun, 10:14 AM" },
+        { id: "TXN-881", title: "UPI Salary Credit / HDFC", amount: 45000.00, type: "CREDIT", timestamp: "01 Jun, 09:00 AM" },
+        { id: "TXN-742", title: "Zomato Premium Food Delivery", amount: 840.00, type: "DEBIT", timestamp: "28 May, 09:15 PM" },
+        { id: "TXN-619", title: "Electricity Bill Cleared", amount: 2140.00, type: "DEBIT", timestamp: "24 May, 04:30 PM" }
+    ];
+
+    // 4. Core Functions Definition
+    function updateName(inputId, displayId) {
+        const val = document.getElementById(inputId).value;
+        const display = document.getElementById(displayId);
+        if (val.includes('@')) {
+            const name = val.split('@')[0];
+            display.innerText = "Detected Name: " + name.charAt(0).toUpperCase() + name.slice(1);
+        } else {
+            display.innerText = "Detected Name: ";
+        }
+    }
+
+    function switchTab(targetTabId) {
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.className = "nav-btn w-full text-slate-600 hover:bg-slate-50 font-semibold p-3 rounded-xl flex items-center space-x-3 text-xs transition-all text-left cursor-pointer";
+        });
+
+        const targetTab = document.getElementById(targetTabId);
+        if (targetTab) targetTab.classList.remove('hidden');
+        
+        const activeBtn = document.getElementById(`btn-${targetTabId}`);
+        if (activeBtn) {
+            activeBtn.className = "nav-btn w-full bg-blue-600 text-white font-bold p-3 rounded-xl flex items-center space-x-3 text-xs transition-all text-left shadow-md shadow-blue-600/10 cursor-pointer";
+        }
+        
+        document.getElementById('riskMeterPanel').classList.add('hidden');
+
+        if (targetTabId === 'transaction-history-tab') {
+            renderTransactionDashboard();
+        }
+    }
+
+    function renderTransactionDashboard() {
+        const container = document.getElementById('transactionLedgerRows');
+        const creditLabel = document.getElementById('dashTotalCredit');
+        const debitLabel = document.getElementById('dashTotalDebit');
+        
+        let aggregateCredit = 0;
+        let aggregateDebit = 0;
+        container.innerHTML = "";
+
+        if (internalTransactions.length === 0) {
+            container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400 font-medium">No records found within this monthly cycle.</div>`;
+            creditLabel.innerText = "₹0.00";
+            debitLabel.innerText = "₹0.00";
+            return;
+        }
+
+        internalTransactions.forEach(txn => {
+            const isCredit = txn.type === 'CREDIT';
+            if (isCredit) aggregateCredit += txn.amount;
+            else aggregateDebit += txn.amount;
+
+            const valueColorClass = isCredit ? "text-emerald-600 font-black" : "text-rose-600 font-black";
+            const iconColorClass = isCredit ? "bg-emerald-50 text-emerald-600" : "bg-rose-50 text-rose-600";
+            const sign = isCredit ? "+" : "-";
+
+            container.innerHTML += `
+                <div class="p-4 flex justify-between items-center hover:bg-slate-50/60 transition-colors">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs ${iconColorClass}">
+                            <i class="${isCredit ? 'fa-solid fa-arrow-down-left' : 'fa-solid fa-arrow-up-right'}"></i>
+                        </div>
+                        <div>
+                            <h6 class="text-xs font-bold text-slate-800">${txn.title}</h6>
+                            <span class="text-[10px] font-medium text-slate-400 block mt-0.5">${txn.timestamp} • ID: ${txn.id}</span>
+                        </div>
+                    </div>
+                    <span class="text-xs ${valueColorClass}">
+                        ${sign} ₹${txn.amount.toLocaleString('en-IN', {minimumFractionDigits: 2})}
+                    </span>
+                </div>
+            `;
+        });
+
+        creditLabel.innerText = `₹${aggregateCredit.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+        debitLabel.innerText = `₹${aggregateDebit.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+    }
+
+    async function addMockTransaction(title, amount, type) {
+        const date = new Date();
+        const formattedDate = date.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }) + ", " + date.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true });
+        const generatedId = `TXN-${Math.floor(100 + Math.random() * 900)}`;
+
+        const txnObj = {
+            id: generatedId,
+            title: title,
+            amount: parseFloat(amount),
+            type: type,
+            timestamp: formattedDate
+        };
+
+        internalTransactions.unshift(txnObj);
+        
+        try {
+            await addDoc(collection(db, "transactions"), txnObj);
+        } catch (error) {
+            console.error("Firestore submission failure logged inside network engine stack: ", error);
+        }
+
+        if(!document.getElementById('transaction-history-tab').classList.contains('hidden')) {
+            renderTransactionDashboard();
+        }
+    }
+
+    function selectBillType(billName) {
+        document.getElementById('selectedBillName').innerText = billName;
+        document.getElementById('billFormContainer').classList.remove('hidden');
+    }
+
+    function processBillPayment() {
+        const billValue = parseFloat(document.getElementById('billAmount').value) || 0;
+        const targetName = document.getElementById('selectedBillName').innerText;
+
+        if (billValue > realNavWallet) {
+            alert("Insufficient wallet balance to pay this invoice!");
+            return;
+        }
+        
+        realNavWallet -= billValue;
+        realSpent += billValue;
+
+        addMockTransaction(`${targetName} Utility Bill Payment`, billValue, 'DEBIT');
+        updateFinancialDisplays();
+        alert("✨ Bill cleared successfully! Security signature verified safely.");
+        document.getElementById('billFormContainer').classList.add('hidden');
+    }
+
+    function redeemReward(pointCost, dynamicCashReward) {
+        realNavWallet += dynamicCashReward;
+        updateFinancialDisplays();
+        alert(`🎉 Reward successfully claimed! ₹${dynamicCashReward}.00 added directly into your secure wallet.`);
+    }
+
+    function updateFinancialDisplays() {
+        const navWalletLabel = document.getElementById('navWalletValue');
+        const spentLabel = document.getElementById('totalSpentValue');
+        const savingsLabel = document.getElementById('smartSavingsValue');
+
+        if (isWalletHidden) {
+            navWalletLabel.innerText = "••••••";
+            spentLabel.innerText = "••••••";
+            savingsLabel.innerText = "••••••";
+        } else {
+            navWalletLabel.innerText = `₹${realNavWallet.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+            spentLabel.innerText = `₹${realSpent.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+            savingsLabel.innerText = `₹${realSavings.toLocaleString('en-IN', {minimumFractionDigits: 2})}`;
+        }
+    }
+
+    function toggleWalletPrivacy() {
+        const eyeIcon = document.getElementById('privacyEyeIcon');
+        isWalletHidden = !isWalletHidden;
+        eyeIcon.className = isWalletHidden ? "fa-solid fa-eye-slash" : "fa-solid fa-eye";
+        updateFinancialDisplays();
+    }
+
+    function toggleSimulationConsole() {
+        const consoleBox = document.getElementById('simulationConsole');
+        const icon = document.getElementById('chevronIcon');
+        consoleBox.classList.toggle('hidden');
+        icon.classList.toggle('fa-chevron-up');
+        icon.classList.toggle('fa-chevron-down');
+    }
+
+    async function postToShieldUPI(e) {
+        e.preventDefault();
+        const payBtn = document.getElementById('payBtn');
+        const loader = document.getElementById('analysisLoader');
+        const panel = document.getElementById('riskMeterPanel');
+
+        payBtn.disabled = true;
+        payBtn.classList.add('opacity-40');
+        panel.classList.add('hidden');
+        loader.classList.remove('hidden');
+
+        const payload = {
+            receiver: document.getElementById('upiId').value,
+            amount: document.getElementById('amount').value,
+            device: document.getElementById('simulatedDevice').value,
+            location: document.getElementById('simulatedLocation').value
+        };
+
+        try {
+            const response = await fetch('/api/shield/analyze', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const result = await response.json();
+            
+            setTimeout(async () => {
+                loader.classList.add('hidden');
+                payBtn.disabled = false;
+                payBtn.classList.remove('opacity-40');
+                displayDynamicOutput(result, payload);
+                if (result.status === "SAFE") {
+
+    const senderName = document
+        .getElementById("sender_display")
+        .innerText
+        .replace("Detected Name: ", "")
+        .trim();
+
+    const receiverName = document
+        .getElementById("receiver_display")
+        .innerText
+        .replace("Detected Name: ", "")
+        .trim();
+
+    const txnId = `TXN-${Math.floor(100 + Math.random() * 900)}`;
+
+    const now = new Date();
+
+    const formattedTimestamp =
+        now.toLocaleDateString("en-IN", {
+            day: "2-digit",
+            month: "short"
+        }) +
+        ", " +
+        now.toLocaleTimeString("en-IN", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true
+        }).toLowerCase();
+
+    const newTxn = {
+        actionState: "AUTHORIZED",
+        amount: Number(payload.amount),
+        id: txnId,
+        receiver: receiverName,
+        riskScore: Number(result.risk_score),
+        sender: senderName,
+        status: "Safe",
+        timestamp: formattedTimestamp
+    };
+
+    console.log("FIRESTORE DATA", newTxn);
+
+    await addDoc(
+        collection(db, "transactions"),
+        newTxn
+    );
+}
+            }, 600);
+
+        } catch (err) {
+            setTimeout(async () => {
+                try {
+                    loader.classList.add('hidden');
+                    payBtn.disabled = false;
+                    payBtn.classList.remove('opacity-40');
+                    
+                    let isProxy = payload.location === "Unknown Proxy";
+                    let isDelhi = payload.location === "New Delhi";
+                    let isPC = payload.device === "Windows PC";
+                    
+                    let derivedScore = isProxy ? 94 : (isDelhi ? 68 : (isPC ? 45 : 12));
+                    let mockResult = {
+                        risk_score: derivedScore,
+                        status: derivedScore > 60 ? "HIGH_RISK" : (derivedScore > 35 ? "SUSPICIOUS" : "SAFE"),
+                        scam_type: isProxy ? "Proxy Spoofing Intervention" : "Geographic Velocity Anomaly",
+                        analysis: []
+                    };
+                    
+                    if (isPC || isDelhi || isProxy) {
+                        if (isPC) mockResult.analysis.push({ factor: "Hardware Device Baseline Drift Check", weight: "+35% Risk" });
+                        if (isDelhi) mockResult.analysis.push({ factor: "Critical GPS Distance Jump Error", weight: "+55% Risk" });
+                        if (isProxy) mockResult.analysis.push({ factor: "Encrypted Proxy Node Interception", weight: "+85% Risk" });
+                    }
+                    
+                    displayDynamicOutput(mockResult, payload);
+
+const transferValue = parseFloat(payload.amount) || 0;
+
+// Update sender name
+const senderUpi = document.getElementById("sender_upi").value.trim();
+let senderName = senderUpi;
+
+if (senderUpi.includes("@")) {
+    const rawPart = senderUpi.split("@")[0];
+    senderName =
+        rawPart.charAt(0).toUpperCase() +
+        rawPart.slice(1).toLowerCase();
+}
+
+// Update receiver name
+const receiverUpi = document.getElementById("upiId").value.trim();
+let receiverName = receiverUpi;
+
+if (receiverUpi.includes("@")) {
+    const rawPart = receiverUpi.split("@")[0];
+    receiverName =
+        rawPart.charAt(0).toUpperCase() +
+        rawPart.slice(1).toLowerCase();
+}
+
+// Generate TXN ID
+const txnId = `TXN-${Math.floor(100 + Math.random() * 900)}`;
+
+// Timestamp
+const now = new Date();
+
+const formattedTimestamp =
+    now.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short"
+    }) +
+    ", " +
+    now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+    }).toLowerCase();
+
+// Create Firestore document for ALL transactions
+const newTxn = {
+    id: txnId,
+    sender: senderName,
+    receiver: receiverName,
+    amount: transferValue,
+    riskScore: mockResult.risk_score,
+
+    actionState:
+        mockResult.status === "SAFE"
+            ? "AUTHORIZED"
+            : mockResult.status === "SUSPICIOUS"
+                ? "FLAGGED"
+                : "BLOCKED",
+
+    status:
+        mockResult.status === "SAFE"
+            ? "Safe"
+            : "Fraud",
+
+    timestamp: formattedTimestamp
+};
+
+// Save every transaction
+try {
+    await addDoc(
+        collection(db, "transactions"),
+        newTxn
+    );
+
+    console.log("Firestore Saved:", newTxn);
+
+} catch (error) {
+    console.error("Firestore Error:", error);
+}
+
+// Only complete payment if SAFE
+if (mockResult.status === "SAFE") {
+
+    // Update wallet
+    realNavWallet -= transferValue;
+    realSpent += transferValue;
+    updateFinancialDisplays();
+
+    // Local history
+    internalTransactions.unshift({
+        id: txnId,
+        title: `Payment to ${receiverName}`,
+        amount: transferValue,
+        type: "DEBIT",
+        timestamp: formattedTimestamp
+    });
+
+    renderTransactionDashboard();
+
+    alert(
+        `✅ Payment Successful\n\n` +
+        `Sender: ${senderName}\n` +
+        `Receiver: ${receiverName}\n` +
+        `Amount: ₹${transferValue}\n` +
+        `Transaction ID: ${txnId}`
+    );
+
+} else {
+
+    alert(
+        `🚨 Fraud Transaction Blocked\n\n` +
+        `Sender: ${senderName}\n` +
+        `Receiver: ${receiverName}\n` +
+        `Amount: ₹${transferValue}\n` +
+        `Risk Score: ${mockResult.risk_score}%\n` +
+        `Status: ${mockResult.status}\n\n` +
+        `This transaction has been logged to Firestore.`
+    );
+
+}
+                } catch (fallbackError) {
+                    console.error("Fallback simulation error:", fallbackError);
+                }
+            }, 600);
+        }
+    }
+
+    function displayDynamicOutput(data, payload) {
+        const panel = document.getElementById('riskMeterPanel');
+        const badge = document.getElementById('riskBadge');
+        const scoreLabel = document.getElementById('riskScoreLabel');
+        const progressBar = document.getElementById('riskProgressBar');
+        const xaiBox = document.getElementById('explainableXAIBox');
+        const warningBox = document.getElementById('warningBox');
+        const actionBlock = document.getElementById('actionBlock');
+
+        panel.classList.remove('hidden');
+        scoreLabel.innerText = `${data.risk_score}%`;
+        progressBar.style.width = `${data.risk_score}%`;
+
+        xaiBox.innerHTML = `<span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Model Feature Breakdown:</span>`;
+        if (data.analysis.length === 0) {
+            xaiBox.innerHTML += `<div class="text-slate-400 text-[11px]">All metrics match baseline parameters safely.</div>`;
+        } else {
+            data.analysis.forEach(item => {
+                xaiBox.innerHTML += `
+                    <div class="flex justify-between bg-slate-50 p-2 border border-slate-100 rounded-lg text-[11px]">
+                        <span class="text-slate-600 font-medium"><i class="fa-solid fa-arrow-trend-up text-blue-500 mr-1"></i> ${item.factor}</span>
+                        <span class="font-bold text-rose-600">${item.weight}</span>
+                    </div>
+                `;
+            });
+        }
+
+        if (data.status === "SAFE") {
+            panel.className = "bg-white border border-emerald-100 rounded-3xl p-6 space-y-4 shadow-xl";
+            badge.className = "bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md";
+            badge.innerHTML = `<i class="fa-solid fa-circle-check mr-1"></i> Verified Safe`;
+            progressBar.className = "h-full rounded-full bg-emerald-500 transition-all";
+            
+            warningBox.className = "bg-emerald-50/50 text-emerald-900 border border-emerald-100 p-3 rounded-xl text-xs";
+            warningBox.innerText = "Transaction parameters match baseline profiles. Route confirmed secure.";
+            
+            actionBlock.innerHTML = `<button onclick="alertAuthorize()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-xs transition-all shadow-md shadow-emerald-600/10 cursor-pointer">Authorize Secure Routing</button>`;
+        } else {
+            panel.className = "bg-white border border-rose-100 rounded-3xl p-6 space-y-4 shadow-xl";
+            badge.className = "bg-rose-50 border border-rose-200 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md";
+            badge.innerText = data.status === "HIGH_RISK" ? "High Threat Risk" : "Suspicious Path";
+            progressBar.className = "h-full rounded-full bg-rose-500 transition-all";
+
+            warningBox.className = "bg-rose-50/60 text-rose-950 border border-rose-100 p-3 rounded-xl text-xs flex flex-col gap-1";
+            warningBox.innerHTML = `<div><i class="fa-solid fa-circle-exclamation text-rose-600 mr-1"></i> <strong>Intercept Guard Warning:</strong> Suspicious <u>${data.scam_type}</u> signature match.</div>`;
+
+            actionBlock.innerHTML = `
+                <button onclick="alertDrop()" class="w-1/2 bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-700 font-bold py-3 rounded-xl text-xs transition-all cursor-pointer">Drop Route</button>
+                <button onclick="alertOverride()" class="w-1/2 bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-xl text-xs transition-all shadow-md shadow-rose-600/10 cursor-pointer">Override Attempt</button>
+            `;
+        }
+    }
+
+    // Secondary UI Triggers
+    function alertDrop() { alert('Transaction dropped safely.'); }
+    function alertOverride() { alert('Ecosystem lockdown: Route quarantined inside Incident Response Center.'); }
+    function alertAuthorize() { alert('✨ Secure payment authorized cleanly!'); }
+
+    // 5. Globally bind functions now that they are fully initialized!
+    window.switchTab = switchTab;
+    window.toggleSimulationConsole = toggleSimulationConsole;
+    window.postToShieldUPI = postToShieldUPI;
+    window.selectBillType = selectBillType;
+    window.processBillPayment = processBillPayment;
+    window.redeemReward = redeemReward;
+    window.toggleWalletPrivacy = toggleWalletPrivacy;
+    window.alertDrop = alertDrop;
+    window.alertOverride = alertOverride;
+    window.alertAuthorize = alertAuthorize;
+
+    // 6. DOM Events Listeners Setup
+    window.addEventListener('DOMContentLoaded', () => {
+        const senderInput = document.getElementById('sender_upi');
+        const receiverInput = document.getElementById('upiId');
+        if (senderInput) senderInput.addEventListener('input', () => updateName('sender_upi', 'sender_display'));
+        if (receiverInput) receiverInput.addEventListener('input', () => updateName('upiId', 'receiver_display'));
+    });
+</script>
+</body>
+</html>

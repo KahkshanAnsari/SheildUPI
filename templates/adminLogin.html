@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldUPI - Admin Authentication</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #0b1120; color: #f8fafc; }
+    </style>
+</head>
+<body class="h-screen flex items-center justify-center px-4">
+
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 p-8 rounded-2xl shadow-xl space-y-6">
+        
+        <div class="text-center space-y-2">
+    <div class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-sky-500/10 border border-sky-500/20 mb-2">
+        <i class="fa-solid fa-user-shield text-sky-400 text-xl"></i>
+    </div>
+    <h1 class="text-xl font-bold tracking-tight text-white">Admin Portal Access</h1>
+    <p class="text-xs text-slate-400">Only authorized security personnel can access this panel.</p>
+</div>
+
+<div id="error-container"></div>
+
+        <form action="/admin" method="POST" class="space-y-4" autocomplete="off">
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1.5">Admin Username</label>
+                <div class="relative">
+                    <i class="fa-solid fa-user absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+                    <input type="text" name="username" required placeholder="Enter username" 
+                           autocomplete="off"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white focus:outline-none focus:border-sky-500 transition-colors">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-xs font-semibold text-slate-400 mb-1.5">Secure Password</label>
+                <div class="relative">
+                    <i class="fa-solid fa-lock absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+                    <input type="password" name="password" required placeholder="Enter password" 
+                           autocomplete="new-password"
+                           class="w-full bg-slate-950 border border-slate-800 rounded-xl py-2.5 pl-10 pr-4 text-xs text-white focus:outline-none focus:border-sky-500 transition-colors">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-slate-950 font-bold text-xs py-3 rounded-xl transition-all shadow-lg shadow-sky-500/10 flex items-center justify-center gap-2 mt-2">
+                <i class="fa-solid fa-key"></i>
+                <span>Verify & Authenticate</span>
+            </button>
+        </form>
+
+        <div class="text-center pt-2">
+            <a href="/" class="text-[11px] text-slate-500 hover:text-slate-300 transition-colors inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Back to Customer App</span>
+            </a>
+        </div>
+
+    </div>
+
+    <script>
+    // Form submit hote hi 'adminId' save karein
+    document.querySelector('form').addEventListener('submit', function() {
+        // Username input field se value uthayein
+        const usernameInput = document.querySelector('input[name="username"]').value;
+        
+        // Isse "Ansari Kahkashan" ban jayega "ansari_kahkashan"
+        // Ye aapke dashboard ke 'localUserProfiles' key se match karega
+        const adminId = usernameInput.toLowerCase().replace(/ /g, "_");
+        
+        // Session mein save karein
+        sessionStorage.setItem("adminId", adminId);
+        
+        // Note: adminName bhi save kar lete hain taaki UI mein dikh sake
+        sessionStorage.setItem("adminName", usernameInput);
+    });
+</script>
+
+</body>
+</html>
